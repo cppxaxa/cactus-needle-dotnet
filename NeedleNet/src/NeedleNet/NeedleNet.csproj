@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>NeedleNet</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+    <Description>.NET bindings for the Cactus Needle 3 native inference engine (no Python required).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NeedleNet.Tests" />
+  </ItemGroup>
+
+  <!--
+    Official engine binaries fetched by native/fetch-runtime.ps1 (or .sh) into native/build/<rid>/.
+    They are copied to runtimes/<rid>/native/ in the output of this project and of every project
+    that references it, which is where NativeRuntime probes for them.
+  -->
+  <ItemGroup>
+    <None Include="$(NeedleNativeDir)build\**\libcactus.dll;$(NeedleNativeDir)build\**\libcactus.so;$(NeedleNativeDir)build\**\libcactus.dylib"
+          Link="runtimes\%(RecursiveDir)native\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          Pack="true"
+          PackagePath="runtimes\%(RecursiveDir)native\" />
+  </ItemGroup>
+
+</Project>
